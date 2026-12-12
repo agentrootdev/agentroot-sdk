@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+.test-key-unused.pem
+__pycache__/
+secrets-*/
+data/
+logs/
+*.jsonl
+.netlify

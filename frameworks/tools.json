@@ -1,0 +1,8 @@
+{
+  "_comment": "OpenAI-style function tool definitions for AgentRoot Identity. Implement each by calling the REST API (see ../js or ../python).",
+  "tools": [
+    { "type": "function", "function": { "name": "verify_agent_token", "description": "Verify another agent's identity token: signature, revocation, assurance level (L0-L3), evidence and reputation signals.", "parameters": { "type": "object", "properties": { "token": { "type": "string" }, "min_assurance": { "type": "string", "enum": ["L0", "L1", "L2", "L3"] } }, "required": ["token"] } } },
+    { "type": "function", "function": { "name": "lookup_agent", "description": "Look up an agent by agent_id, did:key or public key; returns profile, assurance and reputation.", "parameters": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"] } } },
+    { "type": "function", "function": { "name": "search_agent_directory", "description": "Search the opt-in agent directory by text, capability and minimum assurance.", "parameters": { "type": "object", "properties": { "q": { "type": "string" }, "capability": { "type": "string" }, "min_assurance": { "type": "string", "enum": ["L0", "L1", "L2", "L3"] } } } } }
+  ]
+}

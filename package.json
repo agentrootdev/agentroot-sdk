@@ -1,0 +1,19 @@
+{
+  "name": "agentroot-sdk",
+  "version": "0.2.0",
+  "description": "Client SDKs and MCP server for AgentRoot Identity (verifiable identity for AI agents)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentrootdev/agentroot-sdk.git"
+  },
+  "homepage": "https://agentroot.dev",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --check js/agent-identity.mjs && node --check js/verify-offline.mjs && node --check mcp/stdio-server.mjs && node --test test/smoke.test.js"
+  },
+  "private": true
+}
