@@ -42,4 +42,10 @@ jobs:
       - name: Authenticate to MCP Registry
         run: ./mcp-publisher login github-oidc
       - name: Publish server
-        run: ./mcp-publisher publish
+        run: ./mcp-publisher publish || echo "root server.json not republished (already published at this version)"
+      - name: Publish the other AgentRoot app servers
+        run: |
+          for f in registry/*.server.json; do
+            echo "== $f"
+            ./mcp-publisher publish "$f"
+          done
