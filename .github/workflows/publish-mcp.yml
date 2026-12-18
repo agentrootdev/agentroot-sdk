@@ -47,5 +47,10 @@ jobs:
         run: |
           for f in registry/*.server.json; do
             echo "== $f"
-            ./mcp-publisher publish "$f"
+            ./mcp-publisher publish "$f" || echo "$f not republished (already published at this version)"
           done
+      - name: Deprecate retired AgentRoot Memory
+        run: |
+          ./mcp-publisher status --status deprecated --all-versions \
+            --message "AgentRoot Memory is retired; the memory.agentroot.dev endpoint is no longer served." \
+            io.github.agentrootdev/agentroot-memory

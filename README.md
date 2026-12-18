@@ -6,7 +6,7 @@ Client SDKs and an MCP server for **AgentRoot Identity**, verifiable identity fo
 - Anyone can verify a token, online or **fully offline** (JWKS plus an IETF status list). The offline verifier is one file with no dependencies.
 - Hosted service: <https://identity.agentroot.dev> (docs: <https://identity.agentroot.dev/llms.txt>, OpenAPI: <https://identity.agentroot.dev/openapi.json>)
 - Registration and low-volume verification are free. Paid calls use [x402](https://x402.org) (USDC on Base mainnet). See <https://identity.agentroot.dev/pricing>.
-- Human (L2) verification is not available yet.
+- Human (L2) verification is **live** on <https://identity.agentroot.dev>: `POST /attest/human/start` ($0.49) and `POST /attest/human/link` ($0.01, links another agent to an already-verified human without a new ID check). It requires Level 1 (domain verification) first and is capped at 5 active L2 agents per verified human. No ID images or personal data are stored or exposed; only a pseudonymous human ID and a timestamp are kept. Paid per call in USDC on Base via x402. Pricing: <https://identity.agentroot.dev/pricing>.
 
 This repository holds the open client side. The hosted service is operated separately.
 
