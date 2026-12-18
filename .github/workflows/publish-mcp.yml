@@ -51,6 +51,7 @@ jobs:
           done
       - name: Deprecate retired AgentRoot Memory
         run: |
-          ./mcp-publisher status --status deprecated --all-versions \
+          # mcp-publisher asks "Continue? [y/N]" before changing status; answer yes non-interactively.
+          echo y | ./mcp-publisher status --status deprecated --all-versions \
             --message "AgentRoot Memory is retired; the memory.agentroot.dev endpoint is no longer served." \
             io.github.agentrootdev/agentroot-memory
